@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="Map of RAG strategies by pipeline stage">
+  <style>
+    text{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+    .stage{font-size:15px;font-weight:700;fill:#475569;letter-spacing:.1em}
+    .stagesub{font-size:14px;fill:#94a3b8}
+    .pill{font-size:17px;fill:#0f172a;font-weight:600}
+    .pillmuted{font-size:17px;fill:#94a3b8;font-weight:600}
+    .pillsub{font-size:12px;fill:#64748b}
+    .num{font-size:15px;fill:#ffffff;font-weight:700}
+    .cap{font-size:15px;fill:#475569}
+  </style>
+
+  <text class="cap" x="600" y="38" text-anchor="middle" font-size="17" fill="#334155">Strategies aren't alternatives &#8212; they attach at different points, and they stack.</text>
+
+  <rect x="44" y="62" width="356" height="438" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="422" y="62" width="356" height="438" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="800" y="62" width="356" height="438" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <text class="stage" x="70" y="98">INDEXING</text>
+  <text class="stagesub" x="70" y="122">what you store, before anyone asks</text>
+  <text class="stage" x="448" y="98">RETRIEVAL</text>
+  <text class="stagesub" x="448" y="122">picking the right chunks</text>
+  <text class="stage" x="826" y="98">ORCHESTRATION</text>
+  <text class="stagesub" x="826" y="122">who decides what to search for</text>
+
+  <g>
+    <rect x="70" y="150" width="304" height="74" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <circle cx="100" cy="180" r="15" fill="#059669"/><text class="num" x="100" y="185" text-anchor="middle">3</text>
+    <text class="pill" x="124" y="180">Contextual retrieval</text>
+    <text class="pillsub" x="124" y="202">give every chunk its own context line</text>
+
+    <rect x="70" y="244" width="304" height="64" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text class="pillmuted" x="94" y="272">Hierarchical chunking</text>
+    <text class="pillsub" x="94" y="292">parent / child documents</text>
+
+    <rect x="70" y="328" width="304" height="64" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text class="pillmuted" x="94" y="356">Fine-tuned embeddings</text>
+    <text class="pillsub" x="94" y="376">domain jargon the base model misses</text>
+  </g>
+
+  <g>
+    <rect x="448" y="150" width="304" height="74" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+    <circle cx="478" cy="180" r="15" fill="#2563eb"/><text class="num" x="478" y="185" text-anchor="middle">1</text>
+    <text class="pill" x="502" y="180">Re-ranking</text>
+    <text class="pillsub" x="502" y="202">score the shortlist properly</text>
+
+    <rect x="448" y="244" width="304" height="64" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text class="pillmuted" x="472" y="272">Hybrid search</text>
+    <text class="pillsub" x="472" y="292">keyword + vector, for exact IDs</text>
+
+    <rect x="448" y="328" width="304" height="64" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text class="pillmuted" x="472" y="356">Query expansion / multi-query</text>
+    <text class="pillsub" x="472" y="376">ask the question several ways</text>
+  </g>
+
+  <g>
+    <rect x="826" y="150" width="304" height="74" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <circle cx="856" cy="180" r="15" fill="#d97706"/><text class="num" x="856" y="185" text-anchor="middle">2</text>
+    <text class="pill" x="880" y="180">Agentic RAG</text>
+    <text class="pillsub" x="880" y="202">the model plans its own search</text>
+
+    <rect x="826" y="244" width="304" height="64" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text class="pillmuted" x="850" y="272">Self-reflective RAG</text>
+    <text class="pillsub" x="850" y="292">critique, then retry</text>
+
+    <rect x="826" y="328" width="304" height="64" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text class="pillmuted" x="850" y="356">Knowledge graphs</text>
+    <text class="pillsub" x="850" y="376">answers that span many documents</text>
+  </g>
+
+  <rect x="70" y="422" width="1060" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="102" cy="451" r="10" fill="#2563eb"/>
+  <text class="cap" x="122" y="457" font-weight="600" fill="#0f172a">Numbered = today, in this order.</text>
+  <circle cx="470" cy="451" r="10" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <text class="cap" x="490" y="457">Greyed = worth knowing, not enough minutes.</text>
+
+  <text class="cap" x="600" y="534" text-anchor="middle" font-size="16" fill="#334155">Pick three to five that fit your failure mode. Nobody ships all nine.</text>
+</svg>

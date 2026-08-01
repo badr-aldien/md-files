@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-label="RAG pipeline: indexing and query time">
+  <style>
+    text{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+    .lbl{font-size:18px;fill:#0f172a;font-weight:600}
+    .sub{font-size:13px;fill:#64748b}
+    .hd{font-size:14px;font-weight:700;fill:#475569;letter-spacing:.12em}
+    .note{font-size:14px;fill:#7c3aed;font-weight:600}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <text class="hd" x="60" y="42">1 &#183; INDEXING &#8212; done ahead of time</text>
+  <rect x="46" y="56" width="1108" height="112" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <g>
+    <rect x="70" y="80" width="180" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text class="lbl" x="160" y="107" text-anchor="middle">Documents</text>
+    <text class="sub" x="160" y="127" text-anchor="middle">PDFs, wiki, tickets</text>
+
+    <rect x="330" y="80" width="180" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text class="lbl" x="420" y="107" text-anchor="middle">Chunk</text>
+    <text class="sub" x="420" y="127" text-anchor="middle">split + keep metadata</text>
+
+    <rect x="590" y="80" width="180" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text class="lbl" x="680" y="107" text-anchor="middle">Embed</text>
+    <text class="sub" x="680" y="127" text-anchor="middle">text &#8594; vector</text>
+
+    <rect x="850" y="80" width="200" height="64" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+    <text class="lbl" x="950" y="107" text-anchor="middle">Vector index</text>
+    <text class="sub" x="950" y="127" text-anchor="middle">the knowledge base</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" marker-end="url(#a)">
+    <line x1="252" y1="112" x2="326" y2="112"/>
+    <line x1="512" y1="112" x2="586" y2="112"/>
+    <line x1="772" y1="112" x2="846" y2="112"/>
+  </g>
+
+  <path d="M950 146 L950 205 L505 205 L505 288" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text class="note" x="700" y="196" text-anchor="middle">top-k nearest chunks</text>
+
+  <text class="hd" x="60" y="270">2 &#183; QUERY TIME &#8212; every request</text>
+  <rect x="46" y="284" width="1108" height="112" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <g>
+    <rect x="66" y="308" width="150" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text class="lbl" x="141" y="335" text-anchor="middle">User query</text>
+    <text class="sub" x="141" y="355" text-anchor="middle">"how do I&#8230;"</text>
+
+    <rect x="246" y="308" width="150" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text class="lbl" x="321" y="335" text-anchor="middle">Embed</text>
+    <text class="sub" x="321" y="355" text-anchor="middle">same model</text>
+
+    <rect x="426" y="308" width="158" height="64" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+    <text class="lbl" x="505" y="335" text-anchor="middle">Retrieve</text>
+    <text class="sub" x="505" y="355" text-anchor="middle">top-k chunks</text>
+
+    <rect x="614" y="308" width="158" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text class="lbl" x="693" y="335" text-anchor="middle">Build prompt</text>
+    <text class="sub" x="693" y="355" text-anchor="middle">context + question</text>
+
+    <rect x="802" y="308" width="150" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text class="lbl" x="877" y="335" text-anchor="middle">LLM</text>
+    <text class="sub" x="877" y="355" text-anchor="middle">grounded gen</text>
+
+    <rect x="982" y="308" width="150" height="64" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+    <text class="lbl" x="1057" y="335" text-anchor="middle">Answer</text>
+    <text class="sub" x="1057" y="355" text-anchor="middle">+ citations</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" marker-end="url(#a)">
+    <line x1="218" y1="340" x2="242" y2="340"/>
+    <line x1="398" y1="340" x2="422" y2="340"/>
+    <line x1="586" y1="340" x2="610" y2="340"/>
+    <line x1="774" y1="340" x2="798" y2="340"/>
+    <line x1="954" y1="340" x2="978" y2="340"/>
+  </g>
+
+  <text class="sub" x="600" y="440" text-anchor="middle" font-size="16">The model never memorises your data &#8212; it reads it, fresh, on every request.</text>
+</svg>

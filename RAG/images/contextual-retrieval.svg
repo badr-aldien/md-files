@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" width="1200" height="510" role="img" aria-label="Plain chunking versus contextual retrieval">
+  <style>
+    text{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+    .hd{font-size:19px;font-weight:700;fill:#0f172a}
+    .sub{font-size:13px;fill:#64748b}
+    .chunk{font-size:14px;fill:#0f172a}
+    .ctx{font-size:14px;fill:#047857;font-style:italic}
+    .q{font-size:14px;fill:#334155}
+    .verdictbad{font-size:16px;fill:#991b1b;font-weight:700}
+    .verdictok{font-size:16px;fill:#065f46;font-weight:700}
+    .lab{font-size:11px;fill:#94a3b8;font-weight:700;letter-spacing:.1em}
+  </style>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect x="40" y="46" width="540" height="352" rx="14" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+  <text class="hd" x="66" y="82">Plain chunking</text>
+  <text class="sub" x="66" y="104">Split the document. Store the pieces. That's it.</text>
+
+  <text class="lab" x="66" y="132">THE STORED CHUNK</text>
+  <rect x="66" y="142" width="488" height="56" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="chunk" x="82" y="167">"It rose 12% quarter over quarter,</text>
+  <text class="chunk" x="82" y="187">driven by enterprise renewals."</text>
+
+  <text class="lab" x="66" y="230">THE QUESTION</text>
+  <rect x="66" y="240" width="488" height="42" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="q" x="82" y="267">"How did Acme revenue change in Q3?"</text>
+
+  <path d="M310 288 L310 312" stroke="#94a3b8" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="66" y="318" width="488" height="60" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text class="verdictbad" x="86" y="343">Missed.</text>
+  <text class="sub" x="86" y="365" fill="#7f1d1d">The chunk never says Acme, revenue, or Q3. "It" meant something &#8212; two pages ago.</text>
+
+  <rect x="620" y="46" width="540" height="352" rx="14" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text class="hd" x="646" y="82">Contextual retrieval</text>
+  <text class="sub" x="646" y="104">A small model writes one context line per chunk, at index time.</text>
+
+  <text class="lab" x="646" y="132">THE STORED CHUNK</text>
+  <rect x="646" y="142" width="488" height="80" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+  <text class="ctx" x="662" y="165">From Acme Corp Q3 2024 report, Revenue</text>
+  <text class="ctx" x="662" y="185">section, on quarterly revenue growth:</text>
+  <text class="chunk" x="662" y="209">"It rose 12% quarter over quarter&#8230;"</text>
+
+  <text class="lab" x="646" y="252">THE QUESTION</text>
+  <rect x="646" y="262" width="488" height="42" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+  <text class="q" x="662" y="289">"How did Acme revenue change in Q3?"</text>
+
+  <path d="M890 310 L890 326" stroke="#94a3b8" stroke-width="2" marker-end="url(#g)"/>
+  <rect x="646" y="332" width="488" height="52" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text class="verdictok" x="666" y="356">Retrieved.</text>
+  <text class="sub" x="666" y="376" fill="#065f46">Every term the user asked about is now in the chunk itself.</text>
+
+  <rect x="40" y="420" width="1120" height="66" rx="12" fill="#0f172a"/>
+  <text x="600" y="448" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">49% fewer failed retrievals &#8212; and 67% fewer when combined with re-ranking.</text>
+  <text x="600" y="472" text-anchor="middle" font-size="14" fill="#cbd5e1">Anthropic, "Contextual Retrieval in AI Systems" (2024). The indexing cost is paid once; the recall gain is permanent.</text>
+</svg>
