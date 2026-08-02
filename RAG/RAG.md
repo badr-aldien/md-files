@@ -5,17 +5,18 @@ paginate: true
 size: 16:9
 style: |
   section {
-    font-size: 25px;
+    font-size: 27px;
     color: #0f172a;
   }
   h1 { color: #0f172a; }
   h2 { color: #1e293b; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
   img { display: block; margin: 0 auto; }
-  table { font-size: 21px; }
   strong { color: #7c3aed; }
   section.lead { text-align: center; }
   section.danger h2 { color: #991b1b; border-bottom-color: #fecaca; }
-  section.danger strong { color: #dc2626; }
+  section.demo { background: #0f172a; color: #fff; text-align: center; }
+  section.demo h1 { color: #fff; }
+  section.demo strong { color: #7dd3fc; }
   section.backup { background: #f8fafc; }
   section.backup h2 { color: #64748b; }
 ---
@@ -24,23 +25,21 @@ style: |
 
 # RAG
 
-### Three strategies that pay off, and how to secure them
+### Three strategies, and how to secure them
 
 **Badr Aldien Soliman**
 
 ---
 
-## Why RAG exists
+## Why RAG
 
-A model knows what it was trained on. It does not know:
+The model doesn't know your tickets, your docs, your contracts.
 
-- your codebase, your tickets, your contracts
-- anything that happened after training
-- which of two contradictory documents is the current one
+❌ **Retrain it** — slow, expensive, stale next month
 
-Two ways to fix that: **retrain the model** (slow, expensive, stale again next month) or **hand it the right pages at question time**.
+✅ **Look it up at question time** — that's RAG
 
-RAG is the second one. Retrieval-Augmented Generation: _look it up, then answer._
+> Nothing is trained. Documents are indexed and searched.
 
 ---
 
@@ -50,41 +49,62 @@ RAG is the second one. Retrieval-Augmented Generation: _look it up, then answer.
 
 ---
 
-## The strategy landscape
-
-![w:1080](images/strategy-map.svg)
-
----
-
 ## Strategy 1 — Re-ranking
 
-![w:1080](images/reranking.svg)
+![w:1080](images/reranker.png)
 
 ---
 
 ## Re-ranking — what it costs you
 
-**You pay for it.** One extra model call per query, over ~50 chunks. Typically tens to a couple hundred milliseconds, plus per-call cost.
+> ✅ Significantly better precision, more knowledge considered without overwhelming LLM
 
-**You have two `k`s now.** How many to retrieve (wide — 50, 100) and how many to keep (narrow — 3, 5). Tuning the second one matters more than tuning the embedding model.
+> ❌ Slightly slower than pure vector search, uses more compute
 
-**It cannot invent what retrieval missed.** A re-ranker only reorders the shortlist. If the right chunk isn't in the top 50, it never appears. Fix recall first, then precision.
-
-> Skip it if your corpus is small and clean enough that the right answer already lands in the top 3.
-
-Otherwise this is the highest return per hour of work in the whole list.
+### Skip it if your corpus is small and clean enough that the right answer already lands in the top 3.
 
 ---
 
 ## Strategy 2 — Agentic RAG
 
-![w:1080](images/agentic-rag.svg)
+![w:700](images/ai-agent.png)
 
 ---
 
-## Strategy 3 — Contextual retrieval
+## Agentic — how it works
 
-![w:1030](images/contextual-retrieval.svg)
+```python
+# Agent decides which tools to use
+agent = RAGAgent(tools=[vector_search, sql_query, web_search, file_reader])
+
+query = "What were Q2 sales for ACME Corp?"
+
+# Agent reasoning:
+# 1. Checks if structured data needed → use SQL tool
+result = agent.sql_tool("SELECT revenue FROM quarterly_sales WHERE company='ACME' AND quarter='Q2'")
+
+# If insufficient, agent tries another tool
+if not result.complete:
+    result += agent.vector_search("ACME Q2 financial performance")
+```
+
+---
+
+## Strategy 3 — Query Expansion
+
+![w:1030](images/pipeline.png)
+
+---
+
+## Query Expansion — WHEN
+
+### When to use it
+
+> Use when users provide short, ambiguous, or poorly-worded queries. Ideal for keyword-based retrieval systems that need semantic variations.
+
+### When NOT to use it
+
+> Avoid when queries are already specific and well-formed. Skip if latency is critical or when operating under strict cost constraints.
 
 ---
 
@@ -92,90 +112,54 @@ Otherwise this is the highest return per hour of work in the whole list.
 
 # Securing RAG
 
-Your knowledge base is now part of your prompt.
-That makes it part of your attack surface.
+### Your knowledge base is now part of your prompt.
 
 ---
 
 <!-- _class: danger -->
 
-## The attack surface
+## Threats
 
-![w:1080](images/attack-surface.svg)
+### 1. Indirect Prompt Injection (Data Poisoning)
 
----
+How it works: When the vector DB retrieves that poisoned document, the LLM reads those instructions and follows them.
 
-<!-- _class: danger -->
+### 2. Unauthorized Data Access (Privilege Escalation)
 
-## The one everybody underestimates
+How it works: A low-level employee asks, "What are the executive salaries for next year?" If the vector DB doesn't filter search results by user permissions, the AI retrieves secret files and summarizes them.
 
-![w:1050](images/prompt-injection.svg)
+### 3. Context & Data Leakage (Hallucinations + Output Exposure)
 
----
-
-<!-- _class: danger -->
-
-## And the one that's just plain boring
-
-Prompt injection gets the conference talks. **Broken access control** gets the breaches.
-
-The classic bug: retrieval runs as the _service_, and permissions are checked _after_ the model has already read the chunks — or not at all.
-
-- HR docs answer questions asked by interns
-- One tenant's contracts surface in another tenant's summary
-- Deleted documents keep answering, because nobody deleted the embeddings
-
-> If a user cannot open the file, the chunk must never be a search candidate.
-
-Filter **before** the similarity search. Post-filtering is a leak with extra steps.
+How it works: An external user asks clever probing questions, and the AI inadvertently exposes PII (Personally Identifiable Information), API keys, or proprietary source code retrieved from internal context.
 
 ---
 
-## A hardened pipeline
+<!-- _class: demo -->
 
-![w:1080](images/secure-rag.svg)
+# Demo
+
+### Prompt injection
+
+**1.** Ask → normal answer
+
+**2.** Plant the ticket → ask again
+
+**3.** Switch to Secure
 
 ---
 
-## The short checklist
+## Three layers of defence
 
-**Ingest** — allow-list sources · strip hidden text · record provenance
-**Store** — isolate tenants · encrypt · don't index secrets · delete embeddings when you delete docs
-**Retrieve** — enforce the _caller's_ ACLs as a pre-filter · cap `k` · rate-limit
-**Generate** — fence retrieved text as data · instructions live only in the system prompt
-**Respond** — least-privilege tools · human approval for irreversible actions · strip untrusted URLs and images · scan output for PII
-**Always** — log the query _and_ the retrieved chunk IDs
+![w:1080](images/defence.svg)
 
 ---
 
 <!-- _class: lead -->
 
-## Three things to take away
+## Takeaways
 
-**1.** Start with re-ranking. It fixes the most common failure — the right chunk exists and ranks eighth — for the least work.
+**1.** Start with re-ranking.
 
-**2.** Retrieved content is untrusted input. The model cannot distinguish your instructions from a document's.
+**2.** Retrieved text is untrusted input.
 
-**3.** Defence is per-stage. There is no single control that secures a RAG system.
-
-### Questions?
-
----
-
-<!-- _class: backup -->
-
-## Backup — Knowledge graphs
-
-![w:900](images/graph-rag.svg)
-
----
-
-<!-- _class: backup -->
-
-## Backup — the academic taxonomy
-
-![w:900](images/rag-types.svg)
-
-Survey literature splits RAG into **Naive → Advanced → Modular** _architectures_, and treats re-ranking, query expansion and hybrid search as _techniques_ inside the Advanced tier.
-
-Practitioner talks flatten both levels into one list of "strategies." Same content, different cut. Useful to know if someone asks why your list mixes them.
+**3.** Defence is per-stage — no single control secures RAG.

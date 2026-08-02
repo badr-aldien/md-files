@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Three layers of RAG defence">
+  <style>
+    text{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+    .lay{font-size:14px;font-weight:800;fill:#047857;letter-spacing:.11em}
+    .ttl{font-size:24px;font-weight:800;fill:#0f172a}
+    .item{font-size:18px;fill:#065f46}
+    .sub{font-size:15px;fill:#059669}
+    .num{font-size:16px;fill:#fff;font-weight:800}
+  </style>
+
+  <g>
+    <rect x="40" y="50" width="360" height="252" rx="14" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+    <circle cx="76" cy="90" r="17" fill="#059669"/><text class="num" x="76" y="96" text-anchor="middle">1</text>
+    <text class="lay" x="104" y="84">BEFORE STORING</text>
+    <text class="ttl" x="104" y="112">Ingest</text>
+    <text class="item" x="70" y="168">&#10003;&#160; Sanitise</text>
+    <text class="sub" x="94" y="194">strip instructions from docs</text>
+    <text class="item" x="70" y="238">&#10003;&#160; Redact</text>
+    <text class="sub" x="94" y="264">scrub PII before embedding</text>
+
+    <rect x="420" y="50" width="360" height="252" rx="14" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+    <circle cx="456" cy="90" r="17" fill="#059669"/><text class="num" x="456" y="96" text-anchor="middle">2</text>
+    <text class="lay" x="484" y="84">DURING SEARCH</text>
+    <text class="ttl" x="484" y="112">Retrieve</text>
+    <text class="item" x="450" y="168">&#10003;&#160; Tag every vector</text>
+    <text class="sub" x="474" y="194">with who may read it</text>
+    <text class="item" x="450" y="238">&#10003;&#160; Filter first</text>
+    <text class="sub" x="474" y="264">by the caller's role, before search</text>
+
+    <rect x="800" y="50" width="360" height="252" rx="14" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+    <circle cx="836" cy="90" r="17" fill="#059669"/><text class="num" x="836" y="96" text-anchor="middle">3</text>
+    <text class="lay" x="864" y="84">BEFORE REPLYING</text>
+    <text class="ttl" x="864" y="112">Output</text>
+    <text class="item" x="830" y="168">&#10003;&#160; Guardrail the reply</text>
+    <text class="sub" x="854" y="194">check for leaks and jailbreaks</text>
+    <text class="item" x="830" y="238">&#10003;&#160; Harden the prompt</text>
+    <text class="sub" x="854" y="264">ignore commands found in context</text>
+  </g>
+
+  <text x="600" y="356" text-anchor="middle" font-size="19" fill="#334155">No single layer is enough. That is why there are three.</text>
+</svg>
