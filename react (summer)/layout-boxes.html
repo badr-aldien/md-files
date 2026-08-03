@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Webpage is Just Boxes</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: 3px dashed rgba(255, 255, 255, 0.6);
+        }
+
+        .label {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 0.6rem 1rem;
+            border-radius: 0.4rem;
+            text-align: center;
+        }
+
+        .label small {
+            display: block;
+            font-weight: normal;
+            font-size: 0.75rem;
+            opacity: 0.85;
+            margin-top: 0.2rem;
+        }
+
+        .navbar {
+            background-color: #4f46e5;
+            height: 4rem;
+        }
+
+        .body-area {
+            flex: 1;
+            display: flex;
+        }
+
+        .sidebar {
+            background-color: #059669;
+            width: 14rem;
+        }
+
+        .main-content {
+            background-color: #d97706;
+            flex: 1;
+        }
+
+        .footer {
+            background-color: #4b5563;
+            height: 3.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box navbar">
+        <div class="label">Navbar<small>logo, links, search bar</small></div>
+    </div>
+
+    <div class="body-area">
+        <div class="box sidebar">
+            <div class="label">Sidebar<small>navigation, filters</small></div>
+        </div>
+
+        <div class="box main-content">
+            <div class="label">Main Content<small>the actual page content</small></div>
+        </div>
+    </div>
+
+    <div class="box footer">
+        <div class="label">Footer<small>copyright, extra links</small></div>
+    </div>
+
+</body>
+</html>
