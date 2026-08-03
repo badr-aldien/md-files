@@ -20,7 +20,7 @@ function Greeting(props) {
   return <h1>Hello, {props.name}!</h1>;
 }
 
-<Greeting name="Badr" />
+<Greeting name="Badr" />;
 ```
 
 ---
@@ -56,7 +56,7 @@ function ProfileCard({ name, job }) {
   );
 }
 
-<ProfileCard name="Badr" job="Instructor" />
+<ProfileCard name="Sayeh" job="TA" />;
 ```
 
 Same component, different data every time we use it.
@@ -68,7 +68,7 @@ Same component, different data every time we use it.
 Props come from **outside**. But what about data a component needs to remember and change **itself**? That's **state**.
 
 ```jsx
-import { useState } from 'react';
+import { useState } from "react";
 
 function Counter() {
   const [count, setCount] = useState(0);
@@ -121,7 +121,7 @@ Sometimes what we render depends on a condition. `if` statements don't work insi
 
 ```jsx
 function StatusLabel({ isOnline }) {
-  return <p>{isOnline ? 'Online 🟢' : 'Offline 🔴'}</p>;
+  return <p>{isOnline ? "Online 🟢" : "Offline 🔴"}</p>;
 }
 ```
 
@@ -137,7 +137,7 @@ function LoginButton() {
 
   return (
     <button onClick={() => setLoggedIn(!loggedIn)}>
-      {loggedIn ? 'Log Out' : 'Log In'}
+      {loggedIn ? "Log Out" : "Log In"}
     </button>
   );
 }
@@ -149,37 +149,53 @@ Clicking flips the state, and the ternary decides what text shows.
 
 ## 4. Reusing Components with map()
 
-Say we have a list of users, and a `Card` component for one user.
+Say we have a list of tasks, and a `Card` component for one task.
 
 ```jsx
-function Card({ name, job }) {
+function Card({ text, priority, completed }) {
   return (
     <div className="card">
-      <h3>{name}</h3>
-      <p>{job}</p>
+      <h3>{text}</h3>
+      <p>Priority: {priority}</p>
+      <p>{completed ? "✅ Done" : "⏳ Pending"}</p>
     </div>
   );
 }
 ```
 
-We don't want to write `<Card />` by hand for every single user.
+We don't want to write `<Card />` by hand for every single task.
 
 ---
 
 ### Rendering a list
 
 ```jsx
-const users = [
-  { id: 1, name: 'Badr', job: 'Instructor' },
-  { id: 2, name: 'Sara', job: 'Student' },
-  { id: 3, name: 'Omar', job: 'Student' },
+const tasks = [
+  { id: 1, text: "Review pull requests", priority: "High", completed: false },
+  {
+    id: 2,
+    text: "Prepare lecture slides",
+    priority: "Medium",
+    completed: true,
+  },
+  {
+    id: 3,
+    text: "Update project dependencies",
+    priority: "Low",
+    completed: false,
+  },
 ];
 
 function App() {
   return (
     <div>
-      {users.map((user) => (
-        <Card key={user.id} name={user.name} job={user.job} />
+      {tasks.map(task => (
+        <Card
+          key={task.id}
+          text={task.text}
+          priority={task.priority}
+          completed={task.completed}
+        />
       ))}
     </div>
   );
@@ -191,7 +207,7 @@ function App() {
 ### Why the `key` prop?
 
 ```jsx
-<Card key={user.id} name={user.name} job={user.job} />
+<Card key={task.id} text={task.text} priority={task.priority} />
 ```
 
 - React uses `key` to tell items in a list apart
@@ -206,14 +222,9 @@ Input fields have their own value. We connect them to state so React is in contr
 
 ```jsx
 function NameForm() {
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
 
-  return (
-    <input
-      value={name}
-      onChange={(e) => setName(e.target.value)}
-    />
-  );
+  return <input value={name} onChange={e => setName(e.target.value)} />;
 }
 ```
 
@@ -233,16 +244,16 @@ Without `onChange`, the input would be **read-only** — state never updates.
 
 ```jsx
 function NameForm() {
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
 
   function handleSubmit(e) {
     e.preventDefault();
-    console.log('Submitted:', name);
+    console.log("Submitted:", name);
   }
 
   return (
     <form onSubmit={handleSubmit}>
-      <input value={name} onChange={(e) => setName(e.target.value)} />
+      <input value={name} onChange={e => setName(e.target.value)} />
       <button type="submit">Submit</button>
     </form>
   );
@@ -258,7 +269,7 @@ By default, submitting a `<form>` **reloads the page**.
 ```jsx
 function handleSubmit(e) {
   e.preventDefault(); // stops the reload
-  console.log('Submitted:', name);
+  console.log("Submitted:", name);
 }
 ```
 
