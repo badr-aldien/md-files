@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Day 3 Task: useEffect Boxes</title>
+
+    <!--
+        TASK: Make each box behave the way its label says.
+
+        The visuals, buttons, and logs are already built. Your job is to
+        write the useEffect (and any missing state) inside each component
+        so the box actually does what its label claims.
+
+        Use the "Force Parent Re-render" button and each box's own button
+        to check your work — the log will tell you if you got the
+        dependency array right.
+
+        1. NoArrayBox    -> useEffect with NO array. Should log on every render.
+        2. EmptyArrayBox -> useEffect with []. Should log exactly once, ever.
+        3. DependencyArrayBox -> useEffect with [count]. Should log on mount,
+           then again only when the count button is clicked.
+        4. FetchBox -> fetch from https://jsonplaceholder.typicode.com/users
+           inside useEffect. Show "Loading..." while waiting. Dependency
+           array should be [refreshCount] so the Refetch button works.
+    -->
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f0f2f5;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .intro {
+            text-align: center;
+            color: #555;
+            max-width: 40rem;
+            margin: 0 auto 2rem;
+        }
+
+        .force-btn {
+            display: block;
+            margin: 0 auto 2rem;
+            padding: 0.7rem 1.4rem;
+            border: none;
+            border-radius: 0.4rem;
+            background-color: #111827;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+            gap: 1.5rem;
+            max-width: 60rem;
+            margin: 0 auto;
+        }
+
+        .box {
+            border: 3px dashed rgba(255, 255, 255, 0.6);
+            border-radius: 0.6rem;
+            color: white;
+            padding: 1rem;
+            min-height: 14rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .label {
+            font-weight: bold;
+            font-size: 1.05rem;
+        }
+
+        .label small {
+            display: block;
+            font-weight: normal;
+            font-size: 0.75rem;
+            opacity: 0.85;
+            margin-top: 0.2rem;
+        }
+
+        .no-array    { background-color: #dc2626; }
+        .empty-array { background-color: #4f46e5; }
+        .dep-array   { background-color: #059669; }
+        .fetch-box   { background-color: #d97706; }
+
+        .btn {
+            margin-top: 0.75rem;
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 0.4rem;
+            background: rgba(0, 0, 0, 0.25);
+            color: white;
+            cursor: pointer;
+            align-self: flex-start;
+        }
+
+        .log {
+            margin-top: 0.75rem;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 0.4rem;
+            padding: 0.5rem 0.7rem;
+            font-size: 0.8rem;
+            font-family: monospace;
+            flex: 1;
+            overflow-y: auto;
+            max-height: 8rem;
+        }
+
+        .log div {
+            padding: 0.1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .user-item {
+            font-size: 0.85rem;
+            padding: 0.15rem 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>useEffect Boxes</h1>
+    <p class="intro">
+        Fill in each box's useEffect so it matches its label.
+        Use "Force Parent Re-render" and each box's own button to test yourself.
+    </p>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function now() {
+            return new Date().toLocaleTimeString();
+        }
+
+        function NoArrayBox({ parentTick }) {
+            const [log, setLog] = useState([]);
+
+            // TODO: useEffect with NO dependency array.
+            // Every time it runs, add a line to the log:
+            // setLog((prev) => [...prev, `ran at ${now()}`]);
+
+            return (
+                <div className="box no-array">
+                    <div className="label">
+                        No dependency array
+                        <small>should run after EVERY render</small>
+                    </div>
+                    <div className="log">
+                        {log.map((entry, i) => (
+                            <div key={i}>{entry}</div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        function EmptyArrayBox() {
+            const [log, setLog] = useState([]);
+
+            // TODO: useEffect with an EMPTY dependency array ([]).
+            // Should only ever add ONE line to the log.
+
+            return (
+                <div className="box empty-array">
+                    <div className="label">
+                        Empty array []
+                        <small>should run ONCE, on mount</small>
+                    </div>
+                    <div className="log">
+                        {log.map((entry, i) => (
+                            <div key={i}>{entry}</div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        function DependencyArrayBox() {
+            const [count, setCount] = useState(0);
+            const [log, setLog] = useState([]);
+
+            // TODO: useEffect with [count] as the dependency array.
+            // Should log on mount, then again only when count changes.
+
+            return (
+                <div className="box dep-array">
+                    <div className="label">
+                        [count]
+                        <small>should run on mount, then only when count changes</small>
+                    </div>
+                    <button className="btn" onClick={() => setCount(count + 1)}>
+                        count: {count} (+1)
+                    </button>
+                    <div className="log">
+                        {log.map((entry, i) => (
+                            <div key={i}>{entry}</div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        function FetchBox() {
+            const [users, setUsers] = useState([]);
+            const [loading, setLoading] = useState(true);
+            const [refreshCount, setRefreshCount] = useState(0);
+
+            // TODO: useEffect that:
+            // - sets loading to true
+            // - fetches https://jsonplaceholder.typicode.com/users
+            // - stores the result (try users.slice(0, 4)) in state
+            // - sets loading to false
+            // - dependency array: [refreshCount]
+
+            return (
+                <div className="box fetch-box">
+                    <div className="label">
+                        Fetch + []
+                        <small>loads data once, refetch on demand</small>
+                    </div>
+                    <button className="btn" onClick={() => setRefreshCount(refreshCount + 1)}>
+                        Refetch
+                    </button>
+                    <div className="log">
+                        {loading ? (
+                            <div>Loading...</div>
+                        ) : (
+                            users.map((user) => (
+                                <div className="user-item" key={user.id}>{user.name}</div>
+                            ))
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        function App() {
+            const [tick, setTick] = useState(0);
+
+            return (
+                <div>
+                    <button className="force-btn" onClick={() => setTick(tick + 1)}>
+                        Force Parent Re-render ({tick})
+                    </button>
+
+                    <div className="grid">
+                        <NoArrayBox parentTick={tick} />
+                        <EmptyArrayBox />
+                        <DependencyArrayBox />
+                        <FetchBox />
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+
+</body>
+</html>

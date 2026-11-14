@@ -178,12 +178,6 @@ const tasks = [
     priority: "Medium",
     completed: true,
   },
-  {
-    id: 3,
-    text: "Update project dependencies",
-    priority: "Low",
-    completed: false,
-  },
 ];
 
 function App() {
