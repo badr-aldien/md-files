@@ -17,19 +17,20 @@ Turn a short lecture description into a ready-to-convert Marp `.md` deck that ma
 
 ## 2. File naming and location
 
-Match the folder's existing convention. Common ones:
+Every file name starts with the folder's subject prefix, so a file is recognisable on its own (e.g. as an exported PDF). Prefixes in use:
 
-| Folder | Lecture file | Task file |
+| Folder | Prefix | Task location |
 |---|---|---|
-| `react (summer)/` | `react-day-N.md` | `react-day-N-task.md` (if asked) |
-| `nodejs/` | `node-day-N.md` | `tasks/node-day-N-task.md` |
-| `javascript/` | `javascript-day-N.md` | `tasks/day-N-task.md` |
-| `nextjs/`, `tailwind/`, `es-next/` | `<course>-day-N.md` / `<course>-dayN.md` | — |
-| `html5&css3/`, `html1&css1/` | `day-N.md` | — |
+| `react (summer)/` | `react-` | same folder |
+| `nodejs/` | `node-` | `tasks/` |
+| `javascript/` | `javascript-` | `tasks/` |
+| `html1&css1/`, `html5&css3/` | `html1-css1-`, `html5-css3-` | same folder |
+| `es-next/`, `nextjs/`, `tailwind/`, `sass/`, `rwd/`, `firebase/`, `ai/` | `<folder>-` | same folder |
+| `material-ui/` | `mui-` | same folder |
 
 Check the actual folder first; follow what is there over this table.
 
-**New folders:** put the subject first in every file name, so a file is recognisable on its own (e.g. as an exported PDF):
+The pattern (for existing and new folders):
 
 | File | Name |
 |---|---|
@@ -38,7 +39,7 @@ Check the actual folder first; follow what is there over this table.
 | Intro | `<subject>-intro.md` |
 | Revision | `<subject>-revision.md` (+ `<subject>-revision-task.md`) |
 
-`<subject>` is short kebab-case (`react`, `node`, `es-next`). Don't rename files in existing folders unless asked.
+`<subject>` is short kebab-case (`react`, `node`, `es-next`). Always `day-N` with a hyphen (never `dayN`, `day_N` or `lecture-N`), and `-task` singular.
 
 ## 3. Deck structure (the house pattern)
 
@@ -126,7 +127,7 @@ Only when the user asks for a task/exercise/homework. Task files are **plain Mar
 ## Expected Testing Flow / Bonus
 ```
 
-Where the folder has HTML task/showcase pages (as in `react (summer)/day-3-task.html`), only create those if asked.
+Where the folder has HTML task/showcase pages (as in `react (summer)/react-day-3-task.html`), only create those if asked.
 
 ## 6. Finish
 
