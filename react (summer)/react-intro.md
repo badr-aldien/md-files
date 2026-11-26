@@ -28,20 +28,6 @@ A button you build once can be reused everywhere it's needed
 
 ---
 
-## Why not just write HTML?
-
-HTML alone is static — it doesn't know how to change itself.
-
-React lets a page **update itself** when something changes:
-
-- You type in a box → the page reacts
-- You click a button → a counter goes up
-- New data arrives → the screen updates
-
-No manual reloading, no rewriting the whole page by hand.
-
----
-
 ## Where you'll see this
 
 Instagram's like button. A shopping cart that updates instantly.

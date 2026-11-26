@@ -12,7 +12,7 @@ Turn a short lecture description into a ready-to-convert Marp `.md` deck that ma
 
 1. Parse the description for: course/folder, day number, topics, level, anything to include or skip.
 2. Look at the target course folder (e.g. `react (summer)/`, `nodejs/`, `nextjs/`, `tailwind/`) and read the **previous 1–2 days**. This gives you: file naming, title format, what students already know, and the running example. Do not re-teach earlier material; build on it (open with "Yesterday we…" only if natural).
-3. If the course has no folder yet, create one in kebab-case, following the closest sibling.
+3. If the course has no folder yet, create one in kebab-case and name its files with the subject first (see section 2).
 4. Only ask the user a question if the topic list is genuinely missing. Otherwise pick sensible defaults and state them.
 
 ## 2. File naming and location
@@ -21,13 +21,24 @@ Match the folder's existing convention. Common ones:
 
 | Folder | Lecture file | Task file |
 |---|---|---|
-| `react (summer)/` | `day-N.md` | `day-N-task.md` (if asked) |
+| `react (summer)/` | `react-day-N.md` | `react-day-N-task.md` (if asked) |
 | `nodejs/` | `node-day-N.md` | `tasks/node-day-N-task.md` |
 | `javascript/` | `javascript-day-N.md` | `tasks/day-N-task.md` |
 | `nextjs/`, `tailwind/`, `es-next/` | `<course>-day-N.md` / `<course>-dayN.md` | — |
 | `html5&css3/`, `html1&css1/` | `day-N.md` | — |
 
 Check the actual folder first; follow what is there over this table.
+
+**New folders:** put the subject first in every file name, so a file is recognisable on its own (e.g. as an exported PDF):
+
+| File | Name |
+|---|---|
+| Lecture | `<subject>-day-N.md` (e.g. `react-day-1.md`) |
+| Task | `<subject>-day-N-task.md` |
+| Intro | `<subject>-intro.md` |
+| Revision | `<subject>-revision.md` (+ `<subject>-revision-task.md`) |
+
+`<subject>` is short kebab-case (`react`, `node`, `es-next`). Don't rename files in existing folders unless asked.
 
 ## 3. Deck structure (the house pattern)
 
@@ -54,7 +65,9 @@ Only add `theme:`, `backgroundColor: #f5f5f5`, `size: 16:9`, or a `style: |` blo
 ##### Teaching Assistant at ITI
 ```
 
-**Required on every title slide:** the ITI logo image on top (the **local** file `assets/iti-logo.png` at the repo root, referenced as `../assets/iti-logo.png` from a lecture inside a course folder, `w:260`; never hotlink it from a website) and the position line `##### Teaching Assistant at ITI` under the name. This applies to every new lecture, whatever the folder's older decks look like. Don't retrofit older decks unless asked.
+**Required on every day-lecture title slide:** the ITI logo image on top (the **local** file `assets/iti-logo.png` at the repo root, referenced as `../assets/iti-logo.png` from a lecture inside a course folder, `w:260`; never hotlink it from a website) and the position line `##### Teaching Assistant at ITI` under the name. This applies to every new lecture, whatever the folder's older decks look like. Don't retrofit older decks unless asked.
+
+**Exceptions (no ITI logo, no position line):** intro files (e.g. `react-intro.md`, `javascript-intro.md`) and task files (e.g. `day-N-task.md`, `*-task.md`, `*-tasks.md`), even when a task is written as a Marp deck. These keep the plain title (`# <Title>` + `### Badr Aldien Soliman`, or no title slide for plain-Markdown tasks).
 
 (Subtitle line as `### ` topic line above the name and the name as `#####` is used in some JavaScript decks. Follow the folder.)
 

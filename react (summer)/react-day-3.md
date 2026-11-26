@@ -3,9 +3,13 @@ marp: true
 paginate: true
 ---
 
+![w:260](../assets/iti-logo.png)
+
 # React: Day 3
 
 ### Badr Aldien Soliman
+
+##### Teaching Assistant at ITI
 
 ---
 
