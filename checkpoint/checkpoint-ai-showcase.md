@@ -77,6 +77,6 @@ index.test.js ← tests written automatically
 
 <!-- _class: cover -->
 
-# Thank You
+# Let the AI write the boring tests 🧪
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**
