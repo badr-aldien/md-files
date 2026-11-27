@@ -68,7 +68,7 @@ Only add `theme:`, `backgroundColor: #f5f5f5`, `size: 16:9`, or a `style: |` blo
 
 **Required on every day-lecture title slide:** the ITI logo image on top (the **local** file `assets/iti-logo.png` at the repo root, referenced as `../assets/iti-logo.png` from a lecture inside a course folder, `w:260`; never hotlink it from a website) and the position line `##### Teaching Assistant at ITI` under the name. This applies to every new lecture, whatever the folder's older decks look like. Don't retrofit older decks unless asked.
 
-**Exceptions (no ITI logo, no position line):** intro files (e.g. `react-intro.md`, `javascript-intro.md`) and task files (e.g. `day-N-task.md`, `*-task.md`, `*-tasks.md`), even when a task is written as a Marp deck. These keep the plain title (`# <Title>` + `### Badr Aldien Soliman`, or no title slide for plain-Markdown tasks).
+**Exceptions (no ITI logo, no position line):** intro files (e.g. `react-intro.md`, `javascript-intro.md`) and task files (e.g. `react-day-N-task.md`, `es-next-revision-task.md`, anything ending in `-task.md`), even when a task is written as a Marp deck. These keep the plain title (`# <Title>` + `### Badr Aldien Soliman`, or no title slide for plain-Markdown tasks).
 
 (Subtitle line as `### ` topic line above the name and the name as `#####` is used in some JavaScript decks. Follow the folder.)
 
