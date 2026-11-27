@@ -272,6 +272,6 @@ npm run dev
 
 ---
 
-# May your bugs be shallow
+# A server is just a program that never stops listening 👂
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**

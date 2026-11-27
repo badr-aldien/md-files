@@ -219,6 +219,6 @@ readStream.pipe(writeStream);
 
 ---
 
-# May your bugs be shallow
+# Streams: because nobody drinks the whole river at once 🌊
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**

@@ -258,6 +258,6 @@ app.use('/blogs', blogRoutes);
 
 ---
 
-# Read the error again
+# Middleware: the bouncers between the request and your route 🚪
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**
