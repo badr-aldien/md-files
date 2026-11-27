@@ -184,6 +184,6 @@ Visual indicators for task completion or scalar measurements.
 
 ---
 
-# Read the error again
+# Semantic HTML is good manners for machines 🤖
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**
