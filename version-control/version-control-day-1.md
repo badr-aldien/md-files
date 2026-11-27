@@ -347,6 +347,6 @@ git commit -m "Remove files"
 
 ---
 
-# Read the error again!
+# Commit early, commit often, time travel at will 🕰️
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**

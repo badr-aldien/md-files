@@ -221,6 +221,6 @@ The incoming version (Hello Universe)
 
 ---
 
-# Every bug is a lesson
+# Local is your notebook, remote is the whiteboard 🌍
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**
