@@ -27,6 +27,7 @@ Every file name starts with the folder's subject prefix, so a file is recognisab
 | `html1&css1/`, `html5&css3/` | `html1-css1-`, `html5-css3-` | same folder |
 | `es-next/`, `nextjs/`, `tailwind/`, `sass/`, `rwd/`, `firebase/`, `ai/` | `<folder>-` | same folder |
 | `material-ui/` | `mui-` | same folder |
+| `version-control/`, `vim/`, `checkpoint/`, `cult-of-done/`, `RAG/` | `<folder>-` (`rag-` lowercase) | same folder |
 
 Check the actual folder first; follow what is there over this table.
 
