@@ -188,6 +188,6 @@ console.log('End');
 
 ---
 
-# Happy coding!
+# Promises are just IOUs with better manners 🤝
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**

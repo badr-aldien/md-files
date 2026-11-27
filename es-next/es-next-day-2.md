@@ -139,6 +139,6 @@ import { add, sub } from './math.js';
 
 ---
 
-# Happy coding!
+# Export it, import it, and keep every file tidy 🗂️
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**

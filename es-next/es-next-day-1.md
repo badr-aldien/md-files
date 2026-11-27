@@ -170,6 +170,6 @@ items.forEach((item) => console.log(item));
 
 ---
 
-# Happy coding!
+# Use const until you can't, let when you must, var never 🔒
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**
