@@ -206,6 +206,6 @@ Mixing Bootstrap classes and React Icons together is a very common combo.
 
 ---
 
-# "You can do anything, but not everything."
+# Render first, fetch later: that is useEffect ⏳
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**

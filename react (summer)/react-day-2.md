@@ -275,6 +275,6 @@ We want React to handle the submission ourselves, not the browser.
 
 ---
 
-# Happy coding!
+# Props are what you are given, state is what you remember 🧠
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**

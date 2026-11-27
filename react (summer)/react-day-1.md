@@ -323,6 +323,6 @@ React automatically passes an **event object** with details about the click.
 
 ---
 
-# Happy coding!
+# Every app is components all the way down 🧱
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**

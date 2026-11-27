@@ -217,6 +217,6 @@ Combining `map()`, template strings, and `Link` — everything we've learned so 
 
 ---
 
-# It doesn't have to be perfect, it never will be
+# One page, many destinations 🗺️
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**
