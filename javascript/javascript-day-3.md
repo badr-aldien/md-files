@@ -258,6 +258,6 @@ setTimeout(function () {
 
 ---
 
-# Now go break something: then fix it.
+# setTimeout: patience, built into the language ⏱️
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**

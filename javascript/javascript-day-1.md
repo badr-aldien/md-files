@@ -278,6 +278,6 @@ if (temp > 20 && temp < 30) {
 
 ---
 
-# Every bug is a lesson!
+# A variable is just a labelled box, so label it well 📦
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**
