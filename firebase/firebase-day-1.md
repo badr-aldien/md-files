@@ -394,4 +394,6 @@ Create a complete app with a good UI and:
 
 ---
 
-### Happy coding! [badrsoliman.com](https://www.badrsoliman.com)
+# Your data just moved to the cloud 🔥
+
+## **[badrsoliman.com](https://www.badrsoliman.com)**
