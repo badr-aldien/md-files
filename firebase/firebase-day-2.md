@@ -347,4 +347,6 @@ onSnapshot(studentsQuery, (snapshot) => {
 
 ---
 
-### Happy coding! [badrsoliman.com](https://www.badrsoliman.com)
+# Know who is at the door before you open it 🔑
+
+## **[badrsoliman.com](https://www.badrsoliman.com)**
