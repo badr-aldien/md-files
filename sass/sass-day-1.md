@@ -556,6 +556,6 @@ $base-size: 16px;
 
 ---
 
-# Happy coding!
+# Sass: because copy and paste is not a strategy
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**
