@@ -397,6 +397,6 @@ This creates a responsive navigation that collapses into a hamburger menu on sma
 
 ---
 
-# Happy coding!
+# Modals: the only pop-ups students are happy to see 🪟
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**

@@ -274,6 +274,6 @@ You can create websites that work beautifully on any device!
 
 ---
 
-# Happy coding!
+# One layout, every screen size 📱
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**

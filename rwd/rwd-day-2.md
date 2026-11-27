@@ -287,6 +287,6 @@ This approach:
 
 ---
 
-# Happy coding!
+# Bootstrap gives you twelve columns, you bring the ideas 🧩
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**
