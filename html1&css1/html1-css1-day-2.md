@@ -188,6 +188,6 @@ Forms collect input from users.
 
 ---
 
-# Eat the FROG!
+# Tables for data, divs for layout, forms for people 📝
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**

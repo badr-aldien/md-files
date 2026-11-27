@@ -200,6 +200,6 @@ Common colors: `red`, `blue`, `green`, `black`, `white`, `gray`, `yellow`, etc.
 
 ---
 
-# Style & Substance!
+# HTML is the skeleton, CSS is the wardrobe 👗
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**
