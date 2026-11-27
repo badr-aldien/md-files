@@ -321,6 +321,6 @@ export async function POST(request: Request) {
 6. **Optimization**: Use **ISR** to keep your cached data fresh.
 ---
 
-# May your bugs be shallow
+# Dynamic routes: one file, infinite pages 🔀
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**

@@ -251,6 +251,6 @@ Next.js is built by the team at **Vercel**, making deployment incredibly simple.
 
 ---
 
-# EAT THE FROG!
+# Every folder is a route, every file is a page 🗂️
 
 ## **[badrsoliman.com](https://www.badrsoliman.com)**
