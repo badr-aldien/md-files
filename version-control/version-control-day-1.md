@@ -1,19 +1,36 @@
 ---
 marp: true
 paginate: true
+style: |
+  section {
+    box-shadow: inset 0 6px 0 #b4292e;
+  }
+  section::after,
+  li::marker {
+    color: #b4292e;
+  }
+  blockquote {
+    border-left-color: #b4292e;
+  }
 ---
 
-# Git Fundamentals - Day 1
+![w:260](../assets/iti-logo.png)
+
+# Git Fundamentals: Day 1
 
 ### Badr Aldien Soliman
 
+##### Teaching Assistant at ITI
+
 ---
 
-## 1. What is Git and Why Use It?
+## 1. What is Git?
 
-### What is Git?
+**Git** is a distributed **version control system** that tracks changes in your code over time.
 
-Git is a distributed version control system that tracks changes in your code over time. Think of it as a time machine for your projects - you can see what changed, when it changed, and who changed it.
+Think of it as a time machine for your projects: you can see what changed, when it changed, and who changed it.
+
+---
 
 ### Why Use Git?
 
@@ -28,26 +45,21 @@ Git is a distributed version control system that tracks changes in your code ove
 
 - **Created by**: Linus Torvalds (also creator of Linux)
 - **Released**: April 2005
-- **Why created**: Needed a fast, distributed version control system for Linux kernel development after issues with existing tools
+- **Why created**: The Linux kernel needed a fast, distributed version control system after issues with existing tools
 
-> **Important Note**: Git ≠ GitHub
-> - **Git**: The version control system (runs on your computer)
-> - **GitHub**: A cloud platform that hosts Git repositories (we'll cover this tomorrow)
+> **Git ≠ GitHub**: Git is the version control system on your computer. GitHub is a cloud platform that hosts Git repositories (we'll cover it tomorrow).
 
 ---
 
 ## 2. Installation and Setup
 
-### Installation
-
 - **Windows**: Download from [git-scm.com](https://git-scm.com)
-- **Mac**: Install via Homebrew: `brew install git` or download from [git-scm.com](https://git-scm.com)
+- **Mac**: `brew install git` or download from [git-scm.com](https://git-scm.com)
 - **Linux**: `sudo apt install git` (Ubuntu/Debian) or `sudo yum install git` (RHEL/CentOS)
 
 ---
 
 ### Initial Configuration
-
 
 After installation, set up your identity:
 
@@ -55,27 +67,31 @@ After installation, set up your identity:
 git config --global user.name "Your Name"
 git config --global user.email "your.email@example.com"
 ```
+
+- `--global` → applies to every project on your computer
+- `user.name` and `user.email` → attached to every commit you make
+
 ---
 
-Verify your configuration:
+### Verify Your Configuration
 
 ```bash
 git config --list
 ```
+
 Output:
+
 ```bash
 init.defaultbranch=master
 user.name=Your Name
-user.email=email@outlook.com
+user.email=your.email@example.com
 ```
 
 ---
 
-## 3. Understanding Repositories
+## 3. What is a Repository?
 
-### What is a Repository (Repo)?
-
-A repository is like a special folder that:
+A **repository** (repo) is like a special folder that:
 
 - Stores all versions of your code
 - Tracks every change you make
@@ -86,23 +102,24 @@ A repository is like a special folder that:
 
 ## 4. Creating Your First Repository
 
-### Step 1: Create a Project Folder
+Create a project folder:
 
 ```bash
 mkdir my-first-project
 cd my-first-project
 ```
 
-### Step 2: Initialize Git
+Then initialize Git inside it:
 
 ```bash
 git init
 ```
-*This creates a hidden `.git` folder that stores all version control information.*
+
+This creates a hidden `.git` folder that stores all version control information.
 
 ---
 
-### Step 3: Change Default Branch Name
+### Change the Default Branch Name
 
 Modern practice uses `main` instead of `master`:
 
@@ -110,17 +127,20 @@ Modern practice uses `main` instead of `master`:
 git branch -M main
 ```
 
+- `-M` → renames the current branch, even if the new name already exists
+
 ---
 
 ## 5. Tracking Files and Making Commits
 
-### Check Repository Status
+Start by asking Git what is going on:
 
 ```bash
 git status
 ```
 
 This shows:
+
 - **Untracked files**: New files Git doesn't know about
 - **Modified files**: Changed files Git is watching
 - **Staged files**: Files ready to be committed
@@ -128,6 +148,8 @@ This shows:
 ---
 
 ### Add Files to Tracking
+
+`git add` moves files to the **staging area**, where they wait before being committed.
 
 ```bash
 # Add a specific file
@@ -144,11 +166,14 @@ git add *.js
 
 ### What is a Commit?
 
-A commit is like taking a snapshot of your project at a specific moment. Each commit:
+A **commit** is like taking a snapshot of your project at a specific moment. Each commit:
+
 - Records what changed
 - Includes a message describing the change
-- Gets a unique ID (hash)
+- Gets a unique ID (**hash**)
 - Becomes part of your project's permanent history
+
+---
 
 ### Making Your First Commit
 
@@ -156,18 +181,23 @@ A commit is like taking a snapshot of your project at a specific moment. Each co
 git commit -m "Add initial project files"
 ```
 
+- `git commit` → saves everything in the staging area as a snapshot
+- `-m` → the message that describes the change
+
 ---
 
 ### Commit Message Best Practices
 
-Write commit messages in imperative mood (like giving commands):
+Write commit messages in the **imperative mood** (like giving commands):
 
 ✅ **Good Examples**:
+
 - "Add user authentication"
 - "Fix login bug"
 - "Update navigation menu"
 
 ❌ **Bad Examples**:
+
 - "Added user authentication" (past tense)
 - "Adding user authentication" (present continuous)
 - "Fixed stuff" (not descriptive)
@@ -176,26 +206,24 @@ Write commit messages in imperative mood (like giving commands):
 
 ## 6. Viewing Project History
 
-### Check Commit History
-
 ```bash
 git log
 ```
 
 This shows:
+
 - **Commit Hash**: Unique identifier (most important!)
 - **Author**: Who made the commit
 - **Date**: When it was made
 - **Message**: Description of changes
 
-`Note: git log --oneline` shows the same information in a compact format.
-
+> `git log --oneline` shows a compact version: a short hash and the message.
 
 ---
 
 ## 7. Time Travel with Git
 
-### Go Back to Previous Commit
+Go back to a previous commit using its hash:
 
 ```bash
 git checkout [commit-hash]
@@ -204,75 +232,79 @@ git checkout [commit-hash]
 git checkout a1b2c3d
 ```
 
+---
+
 ### Understanding Detached HEAD
 
 Checking out a specific commit puts you in a **Detached HEAD** state.
+
+![w:1120 HEAD moved from the latest commit on main to an older commit](git-detached-head.svg)
 
 - You are viewing a past snapshot, not the current branch.
 - **Caution**: Any new commits will be lost unless you start a new branch.
 
 ---
 
-### Return to Latest Version
+### Return to the Latest Version
 
 ```bash
 git checkout main
 ```
 
-### Force Return (Discard Changes)
+Or force the return and discard your changes:
 
 ```bash
 git checkout -f main
 ```
-> ⚠️ **Warning**: This discards any uncommitted changes!
+
+> ⚠️ **Warning**: `-f` discards any uncommitted changes!
 
 ---
 
 ## 8. Working with Branches
 
-### What are Branches?
+**Branches** let you work on different features simultaneously:
 
-
-Branches let you work on different features simultaneously:
 - **main**: Your stable, production-ready code
 - **feature branches**: Experimental or new feature development
 
 ---
 
-![alt text](image.png)
+### Branching Off `main`
+
+![w:1120 A new-feature branch splitting off main](git-branch.svg)
 
 ---
 
-![alt text](image-1.png)
+### Merging Back into `main`
 
+![w:1120 A new-feature branch merging back into main](git-merge.svg)
 
 ---
 
-### View All Branches
+### View and Create Branches
 
 ```bash
+# View all branches
 git branch
-```
 
-### Create a New Branch
-
-```bash
-# Create and switch to new branch
+# Create a new branch and switch to it
 git checkout -b new-feature
 
-# Alternative: Create branch without switching
+# Create a branch without switching
 git branch new-feature
-git checkout new-feature
 
-# Copy from specific branch
+# Create a branch from a specific branch
 git branch new-feature main
 ```
+
+- `-b` → creates the branch before switching to it
 
 ---
 
 ### Branch Naming Conventions
 
-Use kebab-case (lowercase with hyphens):
+Use **kebab-case** (lowercase with hyphens):
 
 - ✅ `user-authentication`
 - ✅ `fix-login-bug`
@@ -287,26 +319,27 @@ Use kebab-case (lowercase with hyphens):
 git checkout branch-name
 ```
 
-**Important: Branch Creation Timing**
-When you create a branch, it copies the current state of the code from wherever you are.
+A new branch starts from wherever you are when you create it:
+
 - Create from `main` to start fresh
 - Create from another branch to build upon that work
 
 ---
 
-## 9. File Management with Git
+## 9. Deleting Files with Git
 
-### Deleting Files
+**Method 1**: Delete from your computer, then tell Git.
 
-**Method 1: Delete from Computer Then Tell Git**
 ```bash
 rm filename.txt
 git add filename.txt # Stage the deletion
 git commit -m "Remove filename.txt"
 ```
+
 ---
 
-**Method 2: Use Git to Delete**
+### Method 2: Use Git to Delete
+
 ```bash
 # Delete single file
 git rm filename.txt
@@ -316,7 +349,8 @@ git rm -r directory-name
 
 git commit -m "Remove files"
 ```
-> Note: Avoid `rm -rf` as it's dangerous and can delete everything!
+
+> ⚠️ Avoid `rm -rf`: it's dangerous and can delete everything!
 
 ---
 
@@ -335,15 +369,12 @@ git commit -m "Remove files"
 
 ## 11. Key Concepts Review
 
-### Essential Git Terms
-
 - **Repository**: Project folder with version control
 - **Commit**: Snapshot of your project at a point in time
 - **Hash**: Unique identifier for each commit
 - **Branch**: Parallel version of your code
 - **HEAD**: Pointer to your current location
 - **Staging Area**: Where files wait before being committed
-
 
 ---
 

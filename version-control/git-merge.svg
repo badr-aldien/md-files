@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 390" width="1120" height="390" role="img" aria-label="A new-feature branch merging back into main" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title>A new-feature branch merging back into main</title>
+  <defs>
+    <marker id="main-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" fill="#224466"/></marker>
+    <marker id="feature-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c2410c"/></marker>
+  </defs>
+
+  <!-- Lanes -->
+  <rect width="1120" height="150" rx="16" fill="#edf2f7"/>
+  <rect y="240" width="1120" height="150" rx="16" fill="#fdf0e8"/>
+
+  <!-- Branch names -->
+  <g font-family="Consolas, Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle" fill="#fff">
+    <rect x="24" y="52" width="176" height="46" rx="10" fill="#224466"/>
+    <text x="112" y="83">main</text>
+    <rect x="24" y="292" width="176" height="46" rx="10" fill="#c2410c"/>
+    <text x="112" y="323">new-feature</text>
+  </g>
+
+  <!-- main history -->
+  <g fill="none" stroke="#224466" stroke-width="4">
+    <path d="M320 75H406" marker-end="url(#main-arrow)"/>
+    <path d="M470 75H576" marker-end="url(#main-arrow)"/>
+    <path d="M640 75H726" marker-end="url(#main-arrow)"/>
+  </g>
+
+  <!-- new-feature history -->
+  <g fill="none" stroke="#c2410c" stroke-width="4">
+    <path d="M461 96C530 165 470 315 576 315" marker-end="url(#feature-arrow)"/>
+    <path d="M640 315H726" marker-end="url(#feature-arrow)"/>
+  </g>
+  <text x="482" y="203" font-size="25" font-weight="600" text-anchor="end" fill="#c2410c">branch</text>
+
+  <!-- Merge -->
+  <path d="M790 75H912" fill="none" stroke="#224466" stroke-width="4" marker-end="url(#main-arrow)"/>
+  <path d="M790 315C896 315 850 170 923 104" fill="none" stroke="#c2410c" stroke-width="4" marker-end="url(#feature-arrow)"/>
+  <text x="890" y="203" font-size="25" font-weight="600" fill="#c2410c">merge</text>
+  <circle cx="950" cy="75" r="33" fill="#fff" stroke="#224466" stroke-width="6"/>
+  <text x="950" y="83" font-size="22" font-weight="700" text-anchor="middle" fill="#224466">M</text>
+  <path d="M1000 75H1080" fill="none" stroke="#224466" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>
+
+  <!-- Commits -->
+  <g fill="#224466">
+    <circle cx="290" cy="75" r="30"/><circle cx="440" cy="75" r="30"/><circle cx="610" cy="75" r="30"/><circle cx="760" cy="75" r="30"/>
+  </g>
+  <g fill="#c2410c">
+    <circle cx="610" cy="315" r="30"/><circle cx="760" cy="315" r="30"/>
+  </g>
+  <g font-size="22" font-weight="600" text-anchor="middle" fill="#fff">
+    <text x="290" y="83">C1</text><text x="440" y="83">C2</text><text x="610" y="83">C3</text><text x="760" y="83">C4</text>
+    <text x="610" y="323">F1</text><text x="760" y="323">F2</text>
+  </g>
+</svg>

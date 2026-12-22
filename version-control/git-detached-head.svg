@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 285" width="1120" height="285" role="img" aria-label="HEAD moved from the latest commit on main to an older commit" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title>HEAD moved from the latest commit on main to an older commit</title>
+  <defs>
+    <marker id="main-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" fill="#224466"/></marker>
+    <marker id="head-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" fill="#0f766e"/></marker>
+  </defs>
+
+  <!-- main history -->
+  <rect width="1120" height="150" rx="16" fill="#edf2f7"/>
+  <rect x="24" y="52" width="176" height="46" rx="10" fill="#224466"/>
+  <text x="112" y="83" font-family="Consolas, Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle" fill="#fff">main</text>
+  <g fill="none" stroke="#224466" stroke-width="4">
+    <path d="M320 75H406" marker-end="url(#main-arrow)"/>
+    <path d="M470 75H576" marker-end="url(#main-arrow)"/>
+    <path d="M640 75H726" marker-end="url(#main-arrow)"/>
+  </g>
+  <g fill="#224466">
+    <circle cx="290" cy="75" r="30"/><circle cx="440" cy="75" r="30"/><circle cx="610" cy="75" r="30"/><circle cx="760" cy="75" r="30"/>
+  </g>
+  <circle cx="440" cy="75" r="35" fill="none" stroke="#0f766e" stroke-width="4"/>
+  <g font-size="22" font-weight="600" text-anchor="middle" fill="#fff">
+    <text x="290" y="83">C1</text><text x="440" y="83">C2</text><text x="610" y="83">C3</text><text x="760" y="83">C4</text>
+  </g>
+  <text x="440" y="28" font-family="Consolas, Menlo, monospace" font-size="20" font-weight="700" text-anchor="middle" fill="#0f766e">a1b2c3d</text>
+  <text x="808" y="83" font-size="23" font-weight="600" fill="#224466">Latest version</text>
+
+  <!-- Where HEAD normally is -->
+  <path d="M760 205V112" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="4 9" stroke-linecap="round"/>
+  <rect x="705" y="205" width="110" height="46" rx="10" fill="#fff" stroke="#64748b" stroke-width="3" stroke-dasharray="7 6"/>
+  <text x="832" y="236" font-size="23" fill="#475569">HEAD is normally here</text>
+
+  <!-- Where HEAD is now -->
+  <path d="M440 205V116" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#head-arrow)"/>
+  <rect x="385" y="205" width="110" height="46" rx="10" fill="#0f766e"/>
+  <text x="368" y="236" font-size="23" font-weight="600" text-anchor="end" fill="#0f766e">You are here</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="23" font-weight="700" text-anchor="middle">
+    <text x="440" y="236" fill="#fff">HEAD</text>
+    <text x="760" y="236" fill="#64748b">HEAD</text>
+  </g>
+
+  <!-- The move -->
+  <path d="M698 228H503" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#head-arrow)"/>
+  <text x="600" y="274" font-family="Consolas, Menlo, monospace" font-size="20" font-weight="700" text-anchor="middle" fill="#0f766e">git checkout a1b2c3d</text>
+</svg>
