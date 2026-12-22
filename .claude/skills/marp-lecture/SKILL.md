@@ -50,10 +50,23 @@ The pattern (for existing and new folders):
 ---
 marp: true
 paginate: true
+style: |
+  section {
+    box-shadow: inset 0 6px 0 #b4292e;
+  }
+  section::after,
+  li::marker {
+    color: #b4292e;
+  }
+  blockquote {
+    border-left-color: #b4292e;
+  }
 ---
 ```
 
-Only add `theme:`, `backgroundColor: #f5f5f5`, `size: 16:9`, or a `style: |` block if the sibling lectures in that folder use them (Node/Next.js decks use `backgroundColor: #f5f5f5`; RAG uses a custom style). Otherwise stay minimal.
+**The `style:` block is the ITI red accent, required on every new lecture that carries the ITI logo.** It adds a thin red line across the top of every slide, and red bullets, list numbers, page numbers and note bars. `#b4292e` is sampled from the logo. Copy it exactly and keep it that subtle: don't colour headings, body text or code red, and don't add a border around the slide. Keep the line as a `box-shadow`, because Marp drops a `background-image` line when the deck sets `backgroundColor`. Intro and task files don't get the accent (see the exceptions below), and older decks only get it when asked.
+
+Only add `theme:`, `backgroundColor: #f5f5f5`, `size: 16:9`, or more CSS if the sibling lectures in that folder use them (Node/Next.js decks use `backgroundColor: #f5f5f5`; RAG uses a custom style). Put any extra CSS after the accent rules in the same `style:` block, since a deck can only have one. Otherwise stay minimal.
 
 **Title slide:**
 
@@ -69,7 +82,7 @@ Only add `theme:`, `backgroundColor: #f5f5f5`, `size: 16:9`, or a `style: |` blo
 
 **Required on every day-lecture title slide:** the ITI logo image on top (the **local** file `assets/iti-logo.png` at the repo root, referenced as `../assets/iti-logo.png` from a lecture inside a course folder, `w:260`; never hotlink it from a website) and the position line `##### Teaching Assistant at ITI` under the name. This applies to every new lecture, whatever the folder's older decks look like. Don't retrofit older decks unless asked.
 
-**Exceptions (no ITI logo, no position line):** intro files (e.g. `react-intro.md`, `javascript-intro.md`) and task files (e.g. `react-day-N-task.md`, `es-next-revision-task.md`, anything ending in `-task.md`), even when a task is written as a Marp deck. These keep the plain title (`# <Title>` + `### Badr Aldien Soliman`, or no title slide for plain-Markdown tasks).
+**Exceptions (no ITI logo, no position line, no red accent):** intro files (e.g. `react-intro.md`, `javascript-intro.md`) and task files (e.g. `react-day-N-task.md`, `es-next-revision-task.md`, anything ending in `-task.md`), even when a task is written as a Marp deck. These keep the plain title (`# <Title>` + `### Badr Aldien Soliman`, or no title slide for plain-Markdown tasks).
 
 (Subtitle line as `### ` topic line above the name and the name as `#####` is used in some JavaScript decks. Follow the folder.)
 
@@ -133,5 +146,5 @@ Where the folder has HTML task/showcase pages (as in `react (summer)/react-day-3
 ## 6. Finish
 
 1. Write the file with the Write tool.
-2. Sanity check: front matter closes, every slide is separated by `---`, all code fences are closed, and the deck starts with the title slide and ends with a saying-style H1 plus the `badrsoliman.com` link.
+2. Sanity check: front matter closes and has the red accent `style:` block, every slide is separated by `---`, all code fences are closed, and the deck starts with the title slide and ends with a saying-style H1 plus the `badrsoliman.com` link.
 3. Reply briefly: file path, slide count, topic outline (one line each), and any assumptions made. Remind the user it is ready to export (e.g. via the Marp extension or `marp file.md --pdf`). Do not export or commit unless asked.
