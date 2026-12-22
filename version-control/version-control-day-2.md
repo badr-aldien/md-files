@@ -1,6 +1,17 @@
 ---
 marp: true
 paginate: true
+style: |
+  section {
+    box-shadow: inset 0 6px 0 #b4292e;
+  }
+  section::after,
+  li::marker {
+    color: #b4292e;
+  }
+  blockquote {
+    border-left-color: #b4292e;
+  }
 ---
 
 ![w:260](../assets/iti-logo.png)
